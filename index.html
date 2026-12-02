@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ほいくの16タイプ診断</title>
+<meta name="description" content="保育のあるある場面に答えて、あなたの保育観を16タイプで診断。全16問・約3分。">
+<meta property="og:title" content="ほいくの16タイプ診断">
+<meta property="og:description" content="あなたの保育観は16タイプのどれ？保育のあるある場面に答えて診断しよう。">
+<meta property="og:type" content="website">
+<!-- シェア時のサムネイル画像（1200×630px）を用意したらURLを設定 -->
+<meta property="og:image" content="">
+<script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f9f3; --grid:#e3ebdf; --paper:#ffffff; --ink:#34413d; --sub:#6f7d77; --line:#dfe7da;
+  --mint:#6fc2a8; --mint-soft:#e2f3ec; --egg:#f2c94c; --egg-soft:#fcf2d2;
+  --pink:#ee8fa6; --pink-soft:#fbe4ea; --sky:#7fb6e2; --sky-soft:#e3eff9;
+  --optA:#f09c80; --optB:#7fb6e2; --chip-ink:#2f2a25; --shadow:rgba(52,65,61,.14);
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1f2422; --grid:#29302d; --paper:#2a312e; --ink:#eef2ec; --sub:#a9b5af; --line:#3a4440;
+    --mint-soft:#27403a; --egg-soft:#433b22; --pink-soft:#46303a; --sky-soft:#283a4a;
+    --shadow:rgba(0,0,0,.35);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1f2422; --grid:#29302d; --paper:#2a312e; --ink:#eef2ec; --sub:#a9b5af; --line:#3a4440;
+  --mint-soft:#27403a; --egg-soft:#433b22; --pink-soft:#46303a; --sky-soft:#283a4a;
+  --shadow:rgba(0,0,0,.35);
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
+body{
+  margin:0;color:var(--ink);background-color:var(--bg);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:22px 22px;
+  font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Rounded Mplus 1c","Meiryo",sans-serif;
+  line-height:1.75;-webkit-font-smoothing:antialiased;font-size:15px;
+}
+.wrap{max-width:480px;margin:0 auto;padding:24px 18px 48px}
+.screen{display:none}
+.screen.active{display:block}
+button{font-family:inherit;color:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+
+/* 積み木の文字 */
+.blocks{display:flex;justify-content:center;gap:10px;margin:8px 0 6px}
+.block{
+  width:58px;height:58px;border-radius:10px;display:grid;place-items:center;
+  font-size:30px;font-weight:900;color:var(--chip-ink);
+  box-shadow:inset 0 -6px 0 rgba(0,0,0,.12),0 6px 0 var(--shadow);
+}
+.block:nth-child(1){transform:rotate(-5deg)}
+.block:nth-child(2){transform:rotate(3deg) translateY(-4px)}
+.block:nth-child(3){transform:rotate(-2deg) translateY(2px)}
+.block:nth-child(4){transform:rotate(5deg) translateY(-2px)}
+.b0{background:var(--mint)}.b1{background:var(--egg)}.b2{background:var(--pink)}.b3{background:var(--sky)}
+@media (prefers-reduced-motion:no-preference){
+  .blocks.drop .block{animation:drop .6s cubic-bezier(.3,1.6,.5,1) both}
+  .blocks.drop .block:nth-child(2){animation-delay:.08s}
+  .blocks.drop .block:nth-child(3){animation-delay:.16s}
+  .blocks.drop .block:nth-child(4){animation-delay:.24s}
+}
+@keyframes drop{from{opacity:0;translate:0 -40px}to{opacity:1;translate:0 0}}
+
+/* スタート */
+.hero{text-align:center;padding:28px 0 8px}
+.hero h1{font-size:30px;font-weight:900;line-height:1.35;margin:22px 0 6px;letter-spacing:.02em}
+.hero p{color:var(--sub);margin:0}
+.paper{
+  background:var(--paper);border-radius:6px;padding:22px 20px;margin-top:26px;position:relative;
+  box-shadow:0 2px 0 var(--line),0 10px 24px -12px var(--shadow);
+}
+.paper.tape::before{
+  content:"";position:absolute;top:-11px;left:50%;width:92px;height:22px;
+  background:var(--egg);opacity:.7;transform:translateX(-50%) rotate(-3deg);border-radius:2px;
+}
+.axes-intro{display:grid;gap:10px;margin:6px 0 0;padding:0;list-style:none}
+.axes-intro li{display:flex;align-items:center;gap:10px;font-size:14px}
+.axes-intro .dot{width:12px;height:12px;border-radius:50%;flex:none}
+.btn{
+  display:block;width:100%;border:0;border-radius:999px;padding:16px;font-size:17px;font-weight:700;
+  background:var(--mint);color:#173a30;cursor:pointer;box-shadow:0 5px 0 #4a9c84;
+  text-align:center;text-decoration:none;
+}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #4a9c84}
+.btn.line{background:#06c755;color:#fff;box-shadow:0 5px 0 #04963f}
+.btn.line:active{box-shadow:0 2px 0 #04963f}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:none;border:2px solid var(--line);font-size:15px;padding:12px}
+.meta{text-align:center;color:var(--sub);font-size:13px;margin:12px 0 0}
+.stack{display:grid;gap:14px;margin-top:24px}
+
+/* 質問 */
+.qtop{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.back{background:none;border:0;font-size:14px;color:var(--sub);cursor:pointer;padding:6px 0}
+.count{font-size:14px;color:var(--sub);font-weight:700}
+.progress{height:10px;background:var(--paper);border-radius:999px;overflow:hidden;box-shadow:inset 0 0 0 2px var(--line)}
+.progress span{display:block;height:100%;background:repeating-linear-gradient(-45deg,var(--egg) 0 8px,#f5d670 8px 16px);border-radius:999px;transition:width .3s}
+.scene{font-size:19px;font-weight:700;line-height:1.6;margin:0}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:10px;margin-top:12px;font-size:15px}
+.opt b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:14px}
+.opt.a{background:color-mix(in srgb,var(--optA) 16%,var(--paper))}.opt.a b{background:var(--optA)}
+.opt.b{background:color-mix(in srgb,var(--optB) 18%,var(--paper))}.opt.b b{background:var(--optB)}
+.scale{display:flex;align-items:center;justify-content:space-between;margin:26px 4px 6px}
+.sc{border-radius:50%;background:var(--paper);cursor:pointer;padding:0;transition:transform .15s,background .15s}
+.sc:active{transform:scale(.92)}
+.sc[data-v="2"],.sc[data-v="-2"]{width:50px;height:50px}
+.sc[data-v="1"],.sc[data-v="-1"]{width:40px;height:40px}
+.sc[data-v="0"]{width:30px;height:30px;border:3px solid var(--line)}
+.sc[data-v="2"],.sc[data-v="1"]{border:3px solid var(--optA)}
+.sc[data-v="-2"],.sc[data-v="-1"]{border:3px solid var(--optB)}
+.sc.on[data-v="2"],.sc.on[data-v="1"]{background:var(--optA)}
+.sc.on[data-v="-2"],.sc.on[data-v="-1"]{background:var(--optB)}
+.sc.on[data-v="0"]{background:var(--line)}
+.scale-label{display:flex;justify-content:space-between;font-size:12px;color:var(--sub)}
+
+/* 結果 */
+.r-lead{text-align:center;color:var(--sub);margin:10px 0 0;font-size:14px}
+.r-emoji{width:96px;height:96px;margin:18px auto 4px;border-radius:50%;display:grid;place-items:center;font-size:48px;background:var(--paper);box-shadow:0 0 0 6px var(--egg-soft)}
+.r-name{text-align:center;font-size:27px;font-weight:900;margin:18px 0 4px;line-height:1.4}
+.r-catch{text-align:center;margin:0 auto;max-width:22em;color:var(--sub)}
+.paper h2{font-size:17px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.paper h2 i{width:6px;height:18px;border-radius:3px;display:inline-block;font-style:normal}
+.paper p{margin:0}
+.bar{margin:14px 0 0}
+.bar-head{display:flex;justify-content:space-between;font-size:13px;color:var(--sub)}
+.bar-head strong{color:var(--ink)}
+.track{height:14px;border-radius:999px;background:var(--line);position:relative;margin-top:4px;overflow:hidden}
+.track span{position:absolute;top:0;bottom:0;border-radius:999px}
+.bar-pct{font-size:13px;margin-top:4px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{padding:6px 12px;border-radius:999px;font-size:14px;font-weight:500}
+.cta{margin-top:16px;padding:16px;border-radius:10px;background:var(--mint-soft)}
+.cta p{font-size:14px;margin:0 0 12px}
+.partner{display:flex;align-items:center;gap:14px;width:100%;border:2px dashed var(--line);background:none;border-radius:10px;padding:12px;cursor:pointer;text-align:left}
+.partner .em{font-size:32px}
+.partner small{display:block;color:var(--sub);font-size:12px}
+.share{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+
+/* ヒアリング */
+.hear-type{display:flex;align-items:center;gap:12px;background:var(--egg-soft);border-radius:10px;padding:10px 14px}
+.hear-type .em{font-size:30px}
+.hear-type small{display:block;color:var(--sub);font-size:12px}
+.field{margin-top:20px}
+.field .t{display:block;font-weight:700;font-size:15px;margin-bottom:8px}
+.field .req{font-size:11px;background:var(--pink-soft);padding:1px 8px;border-radius:999px;margin-left:6px;font-weight:500}
+.field .opt-note{font-size:11px;color:var(--sub);margin-left:6px;font-weight:400}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick button{border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:7px 14px;font-size:14px;cursor:pointer}
+.pick button.on{background:var(--mint-soft);border-color:var(--mint);font-weight:700}
+.field input,.field textarea{width:100%;border:2px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:16px;background:var(--paper);color:var(--ink)}
+.field textarea{min-height:84px;resize:vertical}
+.small{font-size:12px;color:var(--sub)}
+
+.consent{display:flex;gap:10px;align-items:flex-start;margin-top:22px;font-size:13px;line-height:1.6}
+.consent input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:#4a9c84}
+.consent a,.privacy a{color:inherit}
+.privacy{font-size:12px;color:var(--sub);text-align:center;margin:10px 0 0}
+
+/* 一覧 */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.tcard{background:var(--paper);border:0;border-radius:10px;padding:14px 10px;cursor:pointer;text-align:center;box-shadow:0 2px 0 var(--line)}
+.tcard .em{font-size:30px;display:block}
+.tcard .cd{display:flex;justify-content:center;gap:3px;margin:6px 0 4px}
+.tcard .cd span{width:20px;height:20px;border-radius:4px;font-size:12px;font-weight:900;display:grid;place-items:center;color:var(--chip-ink)}
+.tcard .nm{font-size:13px;font-weight:700;line-height:1.4}
+.ttl{font-size:22px;font-weight:900;text-align:center;margin:8px 0 0}
+.note{font-size:12px;color:var(--sub);text-align:center;margin-top:28px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- スタート -->
+  <section class="screen active" id="s-start">
+    <div class="hero">
+      <div class="blocks drop" aria-hidden="true">
+        <div class="block b0">ほ</div><div class="block b1">い</div><div class="block b2">く</div><div class="block b3">16</div>
+      </div>
+      <h1>あなたの保育観は<br>16タイプのどれ？</h1>
+      <p>保育の「あるある」場面に答えて、<br>あなたらしい保育のかたちを見つけよう</p>
+    </div>
+    <div class="paper tape">
+      <ul class="axes-intro" id="axesIntro"></ul>
+    </div>
+    <div class="stack">
+      <button class="btn" id="startBtn">診断をはじめる</button>
+      <button class="btn ghost" data-go="list">16タイプの一覧を見る</button>
+    </div>
+    <p class="meta">全16問・約3分</p>
+    <p class="privacy">診断結果は、あなたに合ったご案内のために当社で記録します。<br><a id="privacyLink1" href="#" target="_blank" rel="noopener">プライバシーポリシー</a></p>
+  </section>
+
+  <!-- 質問 -->
+  <section class="screen" id="s-q">
+    <div class="qtop">
+      <button class="back" id="backBtn">もどる</button>
+      <span class="count" id="qCount"></span>
+    </div>
+    <div class="progress"><span id="qBar"></span></div>
+    <div class="paper">
+      <p class="scene" id="qScene"></p>
+      <div class="opt a"><b>A</b><span id="qA"></span></div>
+      <div class="opt b"><b>B</b><span id="qB"></span></div>
+      <div class="scale" id="qScale"></div>
+      <div class="scale-label"><span>Aに近い</span><span>どちらとも</span><span>Bに近い</span></div>
+    </div>
+  </section>
+
+  <!-- 結果・タイプ詳細 -->
+  <section class="screen" id="s-result"></section>
+
+  <!-- 相談前ヒアリング -->
+  <section class="screen" id="s-hear">
+    <div class="qtop"><button class="back" id="hearBack">結果にもどる</button></div>
+    <p class="ttl">無料相談の準備</p>
+    <p class="r-catch" style="text-align:center;margin-top:6px">いくつか教えてもらえると、最初のご相談から<br>あなたに合う園のお話ができます。</p>
+    <div class="paper tape">
+      <div class="hear-type" id="hearType"></div>
+      <div id="hearFields"></div>
+      <label class="consent"><input type="checkbox" id="hearAgree"><span>入力した内容を、求人のご紹介とご連絡のために利用することに同意します（<a id="privacyLink2" href="#" target="_blank" rel="noopener">プライバシーポリシー</a>）</span></label>
+    </div>
+    <div class="stack">
+      <button class="btn line" id="hearSend">この内容をLINEで送る</button>
+      <p class="small" style="text-align:center;margin:0">ボタンを押すとLINEのトーク画面が開き、入力した内容がメッセージ欄に入ります。内容を確認してから送信してください。</p>
+    </div>
+  </section>
+
+  <!-- 一覧 -->
+  <section class="screen" id="s-list">
+    <div class="qtop"><button class="back" data-go="start">もどる</button></div>
+    <p class="ttl">16タイプ一覧</p>
+    <div class="grid" id="typeGrid"></div>
+    <div class="stack"><button class="btn" data-go="start">診断をはじめる</button></div>
+  </section>
+
+  <p class="note">この診断は保育観の傾向を楽しく知るためのものです。<br>能力や向き不向きを決めつけるものではありません。</p>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== 設定（ここだけ差し替えてください） =====
+const LIFF_ID = "YOUR_LIFF_ID";      // LINE Developersで発行したLIFF ID
+const LINE_OA_ID = "@your-line-id";  // 公式LINEのベーシックID（@から始まるID）
+const GAS_URL = "YOUR_GAS_WEBAPP_URL"; // Apps Scriptのウェブアプリ URL（https://script.google.com/macros/s/…/exec）
+const PRIVACY_URL = "https://example.com/privacy"; // 自社のプライバシーポリシーのURL
+// ============================================
+
+let inLine = false;
+
+// スプレッドシートへ記録（失敗しても診断の動作は止めない）
+async function postToSheet(payload){
+  if (!GAS_URL || GAS_URL === "YOUR_GAS_WEBAPP_URL") return;
+  try {
+    if (typeof liff !== "undefined" && LIFF_ID !== "YOUR_LIFF_ID" && liff.isLoggedIn && liff.isLoggedIn()) {
+      payload.idToken = liff.getIDToken() || "";
+    }
+  } catch (e) {}
+  const req = fetch(GAS_URL, { method: "POST", body: JSON.stringify(payload), keepalive: true }).catch(() => {});
+  await Promise.race([req, new Promise(r => setTimeout(r, 2500))]);
+}
+async function initLiff(){
+  if (typeof liff === "undefined" || LIFF_ID === "YOUR_LIFF_ID") return;
+  try {
+    await liff.init({ liffId: LIFF_ID });
+    inLine = liff.isInClient();
+  } catch (e) { console.warn("LIFFの初期化に失敗しました", e); }
+}
+function oaMessageUrl(text){
+  return "https://line.me/R/oaMessage/" + encodeURIComponent(LINE_OA_ID) + "/?" + encodeURIComponent(text);
+}
+// LINEアプリ内ならトークに直接送信、ブラウザならメッセージ入力済みのトーク画面を開く
+async function sendToOA(text){
+  if (inLine) {
+    try { await liff.sendMessages([{ type: "text", text }]); return "sent"; }
+    catch (e) { console.warn("sendMessagesに失敗したため、トーク画面を開きます", e); }
+  }
+  location.href = oaMessageUrl(text);
+  return "opened";
+}
+function shareUrl(code){
+  const base = LIFF_ID !== "YOUR_LIFF_ID" ? `https://liff.line.me/${LIFF_ID}` : location.href.split(/[?#]/)[0];
+  return `${base}?type=${code.toLowerCase()}`;
+}
+function axisSummary(scores){
+  return AXES.map((a,k) => {
+    const s = scores[k];
+    return s.pctA >= 50 ? `${a.a.n}${s.pctA}%` : `${a.b.n}${100 - s.pctA}%`;
+  }).join("／");
+}
+
+const AXES = [
+  {name:"関わり方", a:{l:"W",n:"見守る"}, b:{l:"E",n:"関わる"}, c:"var(--mint)", s:"var(--mint-soft)"},
+  {name:"進め方", a:{l:"P",n:"計画的"}, b:{l:"F",n:"臨機応変"}, c:"var(--egg)", s:"var(--egg-soft)"},
+  {name:"まなざし", a:{l:"I",n:"一人ひとり"}, b:{l:"G",n:"集団"}, c:"var(--pink)", s:"var(--pink-soft)"},
+  {name:"大切にしたいこと", a:{l:"C",n:"表現を育てる"}, b:{l:"S",n:"安心を育てる"}, c:"var(--sky)", s:"var(--sky-soft)"}
+];
+
+const QUESTIONS = [
+  {x:0, q:"積み木がうまく積めず、困った顔をしている子がいます。", a:"少し様子を見て、自分で工夫するのを待つ", b:"「こうしてみたら？」と声をかけて一緒にやる"},
+  {x:1, q:"週案・月案の立て方は？", a:"しっかり立てて、その通りに進めると安心", b:"大枠だけ決めて、子どもの様子で変えたい"},
+  {x:2, q:"保育をしていて、いちばんうれしい瞬間は？", a:"一人の子が、ぐっと成長したのを感じたとき", b:"クラス全体が、ひとつにまとまったとき"},
+  {x:3, q:"保育でいちばん大切にしたいのは？", a:"子どもが自分らしく表現できること", b:"子どもが毎日安心して過ごせること"},
+  {x:0, q:"子ども同士でおもちゃの取り合いが始まりました。", a:"すぐには入らず、子ども同士でどうするか見守る", b:"間に入って、お互いの気持ちを言葉にして仲立ちする"},
+  {x:1, q:"お散歩の途中、子どもたちがダンゴムシに夢中。予定では公園まで行くはずです。", a:"時間を見ながら、予定のルートに戻る", b:"予定を変えて、ダンゴムシ探しをとことん楽しむ"},
+  {x:2, q:"理想のクラスの人数は？", a:"少人数で、一人ひとりとじっくり関わりたい", b:"大人数で、子ども同士の関わりを育てたい"},
+  {x:3, q:"製作の時間、どんなふうに進めたい？", a:"材料を自由に選んで、発想を広げてほしい", b:"手順をわかりやすく伝えて、全員が「できた」を感じられるように"},
+  {x:0, q:"自由遊びの時間、あなたはどこにいることが多い？", a:"全体を見渡せる位置で見守っている", b:"子どもの輪の中に入って一緒に遊んでいる"},
+  {x:1, q:"運動会や発表会の準備はどう進める？", a:"逆算してスケジュールを立て、早めに準備する", b:"子どもの反応を見ながら、その都度アイデアを足す"},
+  {x:2, q:"活動を考えるとき、まず思い浮かべるのは？", a:"一人ひとりの興味や発達", b:"みんなで一緒に楽しめるかどうか"},
+  {x:3, q:"子どもの姿で、特にうれしいのは？", a:"思いもよらない発想や表現を見せてくれたとき", b:"不安だった子が、笑顔で登園できるようになったとき"},
+  {x:0, q:"新しいことに挑戦しようとしている子には？", a:"失敗も経験と思い、手を出しすぎないようにする", b:"成功体験を味わえるよう、しっかりサポートする"},
+  {x:1, q:"急なお休みが出て、配置が変わった日は？", a:"まず段取りを組み直して、見通しを立てる", b:"その場の流れに合わせて、柔軟に動く"},
+  {x:2, q:"気になる子がいるとき、まず考えるのは？", a:"その子に合わせた関わり方をじっくり考える", b:"クラスの中に役割や居場所をつくる工夫をする"},
+  {x:3, q:"保育室の環境づくりで大切にしたいのは？", a:"子どもの作品や色があふれる、わくわくする空間", b:"落ち着いた色合いで、ほっとできる空間"}
+];
+
+const TYPES = {
+  WPIC:{e:"🎨",n:"アトリエの案内人",c:"子どもの「やってみたい」を、環境づくりでそっと支える人",d:"一人ひとりの表現を大切にしながら、自分は一歩引いて見守るタイプ。素材や環境を前もって整えておくことで、子どもが思いきり没頭できる場をつくるのが得意です。",s:["環境構成のセンス","小さな表現に気づく観察力","準備の丁寧さ"],k:"準備した流れに沿わせたくなる場面も。予想外の展開も「表現のひとつ」として楽しむ余白があると、さらに輝きます。",f:"環境構成や自由遊びを大切にする園、少人数で一人ひとりと向き合える園"},
+  WPIS:{e:"🌙",n:"おつきさまの見守り人",c:"変わらない安心で、一人ひとりの心を照らす人",d:"毎日の流れを安定させ、子どもが見通しを持って過ごせるよう整えるタイプ。不安を抱えた子や慎重な子にも、静かに寄り添って安心の土台をつくります。",s:["安定したルーティンづくり","慎重な子への寄り添い","ブレない落ち着き"],k:"変化の多い日は疲れを感じやすいかも。「いつも通り」でなくても大丈夫と、自分にも言ってあげてください。",f:"乳児クラスや小規模保育など、ゆったり少人数で過ごせる園"},
+  WPGC:{e:"🎭",n:"舞台裏の演出家",c:"みんなの「できた！」を、裏方から仕掛ける人",d:"クラス全体が表現を楽しめるよう、計画的に場を整えるタイプ。前に出て引っぱるより、子どもたちが主役になれる舞台づくりにやりがいを感じます。",s:["行事や活動の段取り力","集団を見渡す視野","子どもを主役にする演出"],k:"完成度を求めすぎると、自分が抱え込みがち。準備を周りと分け合うと、もっと楽しくなります。",f:"行事や表現活動に力を入れつつ、職員で役割分担ができている園"},
+  WPGS:{e:"🏠",n:"クラスの設計士",c:"毎日の「いつもどおり」を、しっかり組み立てる人",d:"見通しのある生活の流れをつくり、クラス全体が落ち着いて過ごせるよう設計するタイプ。ルールや環境を整えることで、子どもも職員も安心できるクラスを支えます。",s:["クラス運営の安定感","ルールづくりと環境整備","先を読む段取り力"],k:"決めた流れを守ろうとして、気づけば肩に力が入っていることも。ときには子どもと一緒に脱線を楽しんで。",f:"生活習慣や安全管理を大切にする中〜大規模の園、リーダー職を目指せる園"},
+  WFIC:{e:"🔍",n:"発見の探検家",c:"子どもの「なんで？」に、一緒にわくわくできる人",d:"予定にとらわれず、子どもの興味が向いた瞬間を大切にするタイプ。すぐに答えを教えず、子どもが自分で発見するまで待てる、遊び心のある保育者です。",s:["興味をキャッチする感度","柔軟な発想","待てる力"],k:"その場の流れを大切にするぶん、記録や計画が後回しになりがち。メモの習慣が強い味方になります。",f:"自然体験や子ども主体の保育を大切にする園"},
+  WFIS:{e:"🌿",n:"こもれびの寄り添い人",c:"その子のペースを、そっと受けとめる人",d:"一人ひとりのその日の気持ちに合わせて、関わり方を柔軟に変えるタイプ。押しつけず、でも必要なときにはちゃんとそばにいる、やわらかな安心感が魅力です。",s:["気持ちの変化に気づく力","押しつけない寄り添い","場をやわらげる雰囲気"],k:"相手に合わせることが多いぶん、自分の疲れに気づきにくいことも。自分の気持ちにも寄り添う時間を。",f:"少人数・異年齢保育の園、配慮が必要な子への支援を大切にする園"},
+  WFGC:{e:"🌱",n:"遊びの種まき人",c:"子どもたちの遊びが、自然に広がっていく場をつくる人",d:"子ども同士の関わりから生まれる遊びを大切にし、きっかけだけ置いて見守るタイプ。集団の中で育つ創造性を信じています。",s:["遊びのきっかけづくり","子ども同士をつなぐ視点","変化を楽しむ柔軟さ"],k:"見守る時間が長いと、周りに意図が伝わりにくいことも。ねらいや子どもの育ちを言葉で共有すると、理解が深まります。",f:"自由遊びや子ども主体の保育を重視する園、異年齢で関わる園"},
+  WFGS:{e:"⛱️",n:"みんなの安全基地",c:"どんな日も、クラスに「大丈夫」の空気をつくる人",d:"全体を広く見渡し、その場の状況に合わせて柔軟に動けるタイプ。何かあっても慌てず対応できるので、子どもにも同僚にも頼られる存在です。",s:["全体を見渡す視野","トラブル時の落ち着き","状況に合わせた判断"],k:"周りのフォローに回りがちで、自分のやりたい保育が後回しになることも。ときには自分の「やりたい」も声にしてみて。",f:"複数担任のクラスや大規模園、チームで支え合う園"},
+  EPIC:{e:"🌟",n:"個性のプロデューサー",c:"その子だけの「好き」を、とことん伸ばす人",d:"一人ひとりの得意や好きを見つけ、計画的に活動に取り入れていくタイプ。子どもの表現を引き出すために、積極的に関わり、しかけを準備します。",s:["個性を見つける目","活動の企画力","子どもを乗せる関わり"],k:"熱意が強いぶん、子どもより先に自分が盛り上がってしまうことも。子どもの反応をひと呼吸待つと、さらに響きます。",f:"表現活動や個別の育ちを大切にする園、少人数で丁寧に関われる園"},
+  EPIS:{e:"🧸",n:"まいにちの伴走者",c:"「できるかな」を「できた」に変えるまで、そばにいる人",d:"一人ひとりの発達に合わせて目標を立て、寄り添いながら丁寧に関わるタイプ。保護者との連携も得意で、家庭と一緒に子どもの育ちを支えます。",s:["発達に合わせた関わり","保護者との信頼関係","丁寧な記録"],k:"一人ひとりに向き合うほど、仕事量が増えがち。全部を一人で抱えず、チームを頼ることも大切です。",f:"乳児保育や小規模保育、保護者支援に力を入れる園"},
+  EPGC:{e:"🎵",n:"行事のマエストロ",c:"クラスの心をひとつにして、最高の瞬間をつくる人",d:"運動会や発表会など、みんなで何かをつくりあげることに喜びを感じるタイプ。計画を立てて子どもたちを引っぱり、集団の表現を大きく花開かせます。",s:["行事を成功させる企画力","クラスの一体感づくり","子どもを乗せる表現力"],k:"完成度にこだわるほど、子どもにも自分にもプレッシャーがかかることも。過程の楽しさを一緒に味わって。",f:"行事や表現活動に力を入れる園、幼稚園・認定こども園"},
+  EPGS:{e:"🚩",n:"頼れるクラスリーダー",c:"先頭に立って、クラスに安心のリズムをつくる人",d:"はっきりした見通しを示し、クラス全体をまとめて引っぱるタイプ。生活のリズムを整え、子どもたちが安心して過ごせる集団をつくります。",s:["集団をまとめる力","わかりやすい声かけ","計画を実行する力"],k:"まとめる力が強いぶん、つい指示が多くなることも。子どもが自分で決める場面を意識して残すと、もっと伸びます。",f:"幼児クラスや大規模園、リーダー職を任せてもらえる園"},
+  EFIC:{e:"🎈",n:"ひらめきの遊び仲間",c:"子どもと同じ目線で、いちばん楽しんでいる人",d:"子どもの輪に飛び込み、その子の発想にのっかって遊びを広げるタイプ。思いつきを形にするのが得意で、子どもにとって最高の遊び相手です。",s:["遊びを広げる発想力","子どもとの距離の近さ","その場のアレンジ力"],k:"楽しさのあまり、時間や全体への目配りがゆるむことも。同僚と役割を分けると、安心して遊びこめます。",f:"子ども主体・遊び中心の保育をしている園、自由な雰囲気の園"},
+  EFIS:{e:"🤗",n:"ぬくもりの抱っこ名人",c:"泣いている子が、自然と寄ってくる人",d:"その子の気持ちを感じとり、その場で必要な関わりを柔軟に選べるタイプ。たくさん抱きしめ、たくさん声をかけて、一人ひとりの心を満たします。",s:["共感力","スキンシップと声かけ","その子に合わせる柔軟さ"],k:"気持ちを受けとめるぶん、心が疲れやすいことも。休む時間を意識してとってください。",f:"0〜2歳の乳児クラス、小規模保育や家庭的保育"},
+  EFGC:{e:"🎉",n:"にぎやか盛り上げ隊長",c:"その場のノリで、クラスを笑顔でいっぱいにする人",d:"子どもたちの中に入り、即興で遊びや歌を始めて場を盛り上げるタイプ。集団の空気を明るく変える力があり、子どもからも同僚からも人気者です。",s:["場を盛り上げる表現力","即興のアイデア","クラスの雰囲気づくり"],k:"盛り上がりすぎて、切り替えに苦労することも。落ち着くための合図や流れを用意しておくと安心です。",f:"幼児クラスや異年齢保育、明るくにぎやかな雰囲気の園"},
+  EFGS:{e:"☀️",n:"みんなのおひさま",c:"いるだけでクラスがあたたかくなる人",d:"子どもたち全体に目を配りながら、一人ひとりにも気さくに声をかけるタイプ。状況に合わせて柔軟に動き、クラスに安心とあたたかさを広げます。",s:["明るい安心感","全体へのこまやかな目配り","状況に合わせた対応力"],k:"みんなのために動くことが多く、自分を後回しにしがち。自分にもおひさまの光をあててあげて。",f:"職員同士の仲が良く、チームワークを大切にする園"}
+};
+
+const $ = id => document.getElementById(id);
+let idx = 0;
+let answers = new Array(QUESTIONS.length).fill(null);
+let shownCode = null;
+
+function show(name){
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  $("s-" + name).classList.add("active");
+  window.scrollTo(0,0);
+}
+
+function axisIndexOf(letter){
+  return AXES.findIndex(a => a.a.l === letter || a.b.l === letter);
+}
+
+function blocksHTML(code, drop){
+  return `<div class="blocks${drop ? " drop" : ""}" aria-label="${code}型">` +
+    code.split("").map((ch,i) => `<div class="block b${i}">${ch}</div>`).join("") + `</div>`;
+}
+
+// スタート画面の軸説明
+$("axesIntro").innerHTML = AXES.map(a =>
+  `<li><span class="dot" style="background:${a.c}"></span><span><strong>${a.name}</strong>　${a.a.n}（${a.a.l}）か、${a.b.n}（${a.b.l}）か</span></li>`
+).join("");
+
+// 質問
+function renderQ(){
+  const q = QUESTIONS[idx];
+  $("qCount").textContent = `${idx + 1} / ${QUESTIONS.length}`;
+  $("qBar").style.width = `${(idx / QUESTIONS.length) * 100}%`;
+  $("qScene").textContent = q.q;
+  $("qA").textContent = q.a;
+  $("qB").textContent = q.b;
+  const labels = {"2":"Aにとても近い","1":"Aにやや近い","0":"どちらとも言えない","-1":"Bにやや近い","-2":"Bにとても近い"};
+  $("qScale").innerHTML = [2,1,0,-1,-2].map(v =>
+    `<button class="sc${answers[idx] === v ? " on" : ""}" data-v="${v}" aria-label="${labels[v]}"></button>`
+  ).join("");
+}
+
+$("qScale").addEventListener("click", e => {
+  const b = e.target.closest(".sc");
+  if (!b) return;
+  answers[idx] = Number(b.dataset.v);
+  $("qScale").querySelectorAll(".sc").forEach(x => x.classList.toggle("on", x === b));
+  setTimeout(() => {
+    if (idx < QUESTIONS.length - 1) { idx++; renderQ(); }
+    else { finish(); }
+  }, 260);
+});
+
+$("backBtn").addEventListener("click", () => {
+  if (idx === 0) show("start");
+  else { idx--; renderQ(); }
+});
+
+$("startBtn").addEventListener("click", () => {
+  idx = 0; answers.fill(null); renderQ(); show("q");
+});
+
+function compute(){
+  const sums = [0,0,0,0], counts = [0,0,0,0];
+  QUESTIONS.forEach((q,i) => { sums[q.x] += answers[i] || 0; counts[q.x]++; });
+  return AXES.map((a,k) => {
+    const max = counts[k] * 2;
+    const pctA = Math.round((sums[k] + max) / (2 * max) * 100);
+    return {pctA, letter: pctA >= 50 ? a.a.l : a.b.l};
+  });
+}
+
+function finish(){
+  const scores = compute();
+  const code = scores.map(s => s.letter).join("");
+  renderResult(code, scores);
+  postToSheet({
+    kind: "result",
+    code,
+    typeName: TYPES[code].n,
+    axes: AXES.map((a,k) => scores[k].pctA >= 50 ? `${a.a.n}${scores[k].pctA}%` : `${a.b.n}${100 - scores[k].pctA}%`),
+    answers: answers.join(","),
+    env: inLine ? "LINE内" : "ブラウザ"
+  });
+  shownCode = code;
+  location.hash = "type-" + code.toLowerCase();
+  show("result");
+}
+
+function partnerOf(code){
+  const flip = {W:"E",E:"W",P:"F",F:"P"};
+  return flip[code[0]] + flip[code[1]] + code[2] + code[3];
+}
+
+function renderResult(code, scores){
+  const t = TYPES[code];
+  const p = partnerOf(code);
+  const pt = TYPES[p];
+  const bars = scores ? `
+    <div class="paper">
+      <h2><i style="background:var(--egg)"></i>あなたの4つの軸</h2>
+      ${AXES.map((a,k) => {
+        const s = scores[k];
+        const isA = s.pctA >= 50;
+        const pct = isA ? s.pctA : 100 - s.pctA;
+        const side = isA ? `left:0;width:${s.pctA}%` : `right:0;width:${100 - s.pctA}%`;
+        return `<div class="bar">
+          <div class="bar-head"><span${isA ? ' style="font-weight:700;color:var(--ink)"' : ""}>${a.a.n}</span><span>${a.name}</span><span${!isA ? ' style="font-weight:700;color:var(--ink)"' : ""}>${a.b.n}</span></div>
+          <div class="track"><span style="${side};background:${a.c}"></span></div>
+          <div class="bar-pct" style="text-align:${isA ? "left" : "right"}">${isA ? a.a.n : a.b.n} ${pct}%</div>
+        </div>`;
+      }).join("")}
+    </div>` : "";
+
+  const lead = scores ? "あなたの保育タイプは" : "保育タイプ紹介";
+  const bottom = scores
+    ? `<button class="btn" id="saveLine">結果をLINEのトークに保存</button>
+       <div class="share">
+         <button class="btn line" id="shareLine">LINEで送る</button>
+         <button class="btn ghost" id="shareCopy">結果をコピー</button>
+       </div>
+       <button class="btn ghost" id="retry">もう一度診断する</button>`
+    : `<button class="btn" id="retry">あなたも診断してみる</button>`;
+
+  $("s-result").innerHTML = `
+    <div class="qtop"><button class="back" data-go="list">16タイプ一覧</button></div>
+    <p class="r-lead">${lead}</p>
+    <div class="r-emoji" aria-hidden="true">${t.e}</div>
+    ${blocksHTML(code, true)}
+    <p class="r-name">${t.n}</p>
+    <p class="r-catch">${t.c}</p>
+
+    <div class="paper tape">
+      <h2><i style="background:var(--mint)"></i>どんな保育者？</h2>
+      <p>${t.d}</p>
+    </div>
+    ${bars}
+    <div class="paper">
+      <h2><i style="background:var(--pink)"></i>${scores ? "あなたの強み" : "このタイプの強み"}</h2>
+      <div class="chips">${t.s.map((x,i) => `<span style="background:${AXES[i % 4].s}">${x}</span>`).join("")}</div>
+    </div>
+    <div class="paper">
+      <h2><i style="background:var(--sky)"></i>気をつけたいポイント</h2>
+      <p>${t.k}</p>
+    </div>
+    <div class="paper">
+      <h2><i style="background:var(--mint)"></i>${scores ? "あなたが輝ける園" : "このタイプが輝ける園"}</h2>
+      <p>${t.f}</p>
+      <div class="cta">
+        <p>あなたのタイプに合う園を、保育業界にくわしいキャリアアドバイザーが一緒に探します。いくつかの質問に答えると、そのままLINEで無料相談できます。</p>
+        <button class="btn line" id="toHear">LINEで無料相談する</button>
+      </div>
+    </div>
+    <div class="paper">
+      <h2><i style="background:var(--egg)"></i>一緒に働くと補い合えるタイプ</h2>
+      <button class="partner" data-type="${p}">
+        <span class="em" aria-hidden="true">${pt.e}</span>
+        <span><small>${p}型</small><strong>${pt.n}</strong></span>
+      </button>
+    </div>
+    <div class="stack">${bottom}</div>
+  `;
+
+  $("s-result").querySelector(".partner").addEventListener("click", () => openType(p));
+  $("toHear").addEventListener("click", () => openHear(code, scores));
+  $("retry").addEventListener("click", () => { idx = 0; answers.fill(null); renderQ(); show("q"); });
+  if (scores) {
+    const text = `ほいくの16タイプ診断で「${code}型 ${t.n}」でした！\n${t.c}\n${shareUrl(code)}`;
+    $("shareLine").addEventListener("click", async () => {
+      if (inLine && liff.isApiAvailable("shareTargetPicker")) {
+        try { await liff.shareTargetPicker([{ type: "text", text }]); return; } catch (e) { console.warn(e); }
+      }
+      window.open("https://line.me/R/share?text=" + encodeURIComponent(text), "_blank", "noopener");
+    });
+    $("saveLine").addEventListener("click", async () => {
+      const msg = `【ほいく16タイプ診断の結果】\n${code}型 ${t.n}\n軸：${axisSummary(scores)}`;
+      const r = await sendToOA(msg);
+      if (r === "sent") toast("トークに保存しました");
+    });
+    $("shareCopy").addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(text); toast("コピーしました"); }
+      catch (e) { toast("コピーできませんでした"); }
+    });
+  }
+}
+
+function openType(code){
+  renderResult(code, null);
+  shownCode = code;
+  location.hash = "type-" + code.toLowerCase();
+  show("result");
+}
+
+// 相談前ヒアリング
+const HEAR_FIELDS = [
+  {id:"area", label:"お住まいのエリア", type:"text", ph:"例：横浜市港北区", req:true},
+  {id:"license", label:"お持ちの資格", type:"multi", opts:["保育士","幼稚園教諭","子育て支援員","資格なし"], req:true},
+  {id:"years", label:"保育の経験年数", type:"single", opts:["未経験","1〜3年","4〜9年","10年以上"], req:true},
+  {id:"now", label:"今の状況", type:"single", opts:["正社員で勤務中","パートで勤務中","離職中","学生"], req:true},
+  {id:"when", label:"転職の希望時期", type:"single", opts:["すぐにでも","3か月以内","半年以内","まずは情報収集"], req:true},
+  {id:"style", label:"希望の働き方", type:"single", opts:["正社員","パート","まだ決めていない"]},
+  {id:"time", label:"連絡がとりやすい時間", type:"multi", opts:["平日の昼","平日の夜","土日"]},
+  {id:"memo", label:"相談したいこと", type:"area", ph:"例：持ち帰り仕事が少ない園を探したい"}
+];
+let hear = {};
+let hearCtx = null;
+
+function openHear(code, scores){
+  hearCtx = {code, scores};
+  hear = {};
+  const t = TYPES[code];
+  $("hearType").innerHTML = `<span class="em" aria-hidden="true">${t.e}</span><span><small>${scores ? "あなたのタイプ" : "見ていたタイプ"}：${code}型</small><strong>${t.n}</strong></span>`;
+  $("hearFields").innerHTML = HEAR_FIELDS.map(f => {
+    const head = `<span class="t">${f.label}${f.req ? '<span class="req">必須</span>' : '<span class="opt-note">任意</span>'}${f.type === "multi" ? '<span class="opt-note">複数選べます</span>' : ""}</span>`;
+    if (f.type === "text") return `<div class="field"><label>${head}<input data-f="${f.id}" placeholder="${f.ph}" autocomplete="address-level2"></label></div>`;
+    if (f.type === "area") return `<div class="field"><label>${head}<textarea data-f="${f.id}" placeholder="${f.ph}"></textarea></label></div>`;
+    return `<div class="field">${head}<div class="pick">${f.opts.map(o => `<button type="button" data-f="${f.id}" data-o="${o}" aria-pressed="false">${o}</button>`).join("")}</div></div>`;
+  }).join("");
+  show("hear");
+}
+
+$("hearFields").addEventListener("click", e => {
+  const b = e.target.closest(".pick button");
+  if (!b) return;
+  const f = HEAR_FIELDS.find(x => x.id === b.dataset.f);
+  if (f.type === "single") {
+    b.parentElement.querySelectorAll("button").forEach(x => { x.classList.remove("on"); x.setAttribute("aria-pressed","false"); });
+    b.classList.add("on"); b.setAttribute("aria-pressed","true");
+    hear[f.id] = b.dataset.o;
+  } else {
+    const on = !b.classList.contains("on");
+    b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on));
+    const set = new Set(hear[f.id] || []);
+    on ? set.add(b.dataset.o) : set.delete(b.dataset.o);
+    hear[f.id] = [...set];
+  }
+});
+$("hearFields").addEventListener("input", e => {
+  if (e.target.dataset.f) hear[e.target.dataset.f] = e.target.value.trim();
+});
+
+$("hearBack").addEventListener("click", () => show("result"));
+
+$("hearSend").addEventListener("click", async () => {
+  const val = f => Array.isArray(hear[f.id]) ? hear[f.id].join("・") : (hear[f.id] || "");
+  const missing = HEAR_FIELDS.find(f => f.req && !val(f));
+  if (missing) { toast(`「${missing.label}」を入力してください`); return; }
+  if (!$("hearAgree").checked) { toast("個人情報の利用への同意にチェックしてください"); return; }
+  const {code, scores} = hearCtx;
+  const t = TYPES[code];
+  const lines = ["【ほいく16タイプ診断からの相談】"];
+  lines.push(`タイプ：${code}型 ${t.n}${scores ? "" : "（閲覧のみ・診断未実施）"}`);
+  if (scores) lines.push("軸：" + axisSummary(scores));
+  HEAR_FIELDS.forEach(f => { const v = val(f); if (v) lines.push(`${f.label}：${v}`); });
+  const text = lines.join("\n");
+  const hv = {};
+  HEAR_FIELDS.forEach(f => { hv[f.id] = val(f); });
+  await postToSheet({
+    kind: "consult",
+    code,
+    typeName: t.n,
+    axisSummary: scores ? axisSummary(scores) : "（診断未実施）",
+    hear: hv,
+    env: inLine ? "LINE内" : "ブラウザ"
+  });
+  const r = await sendToOA(text);
+  if (r === "sent") {
+    toast("送信しました。担当者からご連絡します");
+    setTimeout(() => { try { liff.closeWindow(); } catch (e) {} }, 1800);
+  }
+});
+
+// 一覧
+$("typeGrid").innerHTML = Object.keys(TYPES).map(code => {
+  const t = TYPES[code];
+  return `<button class="tcard" data-type="${code}">
+    <span class="em" aria-hidden="true">${t.e}</span>
+    <span class="cd">${code.split("").map((ch,i) => `<span class="b${i}">${ch}</span>`).join("")}</span>
+    <span class="nm">${t.n}</span>
+  </button>`;
+}).join("");
+$("typeGrid").addEventListener("click", e => {
+  const c = e.target.closest(".tcard");
+  if (c) openType(c.dataset.type);
+});
+
+document.addEventListener("click", e => {
+  const g = e.target.closest("[data-go]");
+  if (!g) return;
+  if (g.dataset.go === "start") { shownCode = null; history.replaceState(null, "", location.pathname + location.search); }
+  show(g.dataset.go);
+});
+
+function toast(msg){
+  const el = $("toast");
+  el.textContent = msg; el.classList.add("show");
+  setTimeout(() => el.classList.remove("show"), 1600);
+}
+
+function fromHash(){
+  const m = location.hash.match(/^#type-([a-z]{4})$/) || location.search.match(/[?&]type=([a-z]{4})/i);
+  if (!m) return;
+  const code = m[1].toUpperCase();
+  if (!TYPES[code] || code === shownCode) return;
+  openType(code);
+}
+["privacyLink1","privacyLink2"].forEach(id => { const a = $(id); if (a) a.href = PRIVACY_URL; });
+window.addEventListener("hashchange", fromHash);
+initLiff().finally(fromHash);
+</script>
+</body>
+</html>
